@@ -107,6 +107,8 @@ body.editing #noticeEdit:focus { outline: 2px solid var(--yellow); }
 .tb-label, .tb-unit { color: #999; }
 .tb-sep { width: 1px; height: 26px; background: var(--ui-line); margin: 0 4px; }
 .tb-spacer { flex: 1 1 auto; }
+/* 오른쪽 버튼 4개는 한 묶음: 한 줄에 다 안 들어가면 함께 다음 줄 왼쪽으로 */
+.tb-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; }
 #toolbar button, .dialog button {
   font: inherit; font-size: 14px; color: #eee; background: #1c1c1c;
   border: 1px solid #444; padding: 4px 9px; cursor: pointer; height: 30px;
