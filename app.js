@@ -955,11 +955,14 @@
     });
   });
 
-  // 보기 화면에서는 Ctrl+F(맥은 Cmd+F)를 막음: 듀얼모니터에서 실수로 눌러 전체화면 위에 검색창이 뜨는 것 방지
+  // 보기 화면에서는 검색창을 여는 키(Ctrl+F, Ctrl+G, F3 / 맥은 Cmd)를 막음: 듀얼모니터에서 실수로 눌러 전체화면 위에 검색창이 뜨는 것 방지
   // 편집 중이거나 휴대폰 편집 화면이면 그대로 둠. 한글 입력 상태에서는 e.key가 'ㄹ' 등으로 오므로 e.code도 확인
   if (!MOBILE) window.addEventListener('keydown', function (e) {
-    if (editing || e.altKey || e.shiftKey || !(e.ctrlKey || e.metaKey)) return;
-    if (e.code === 'KeyF' || e.key === 'f' || e.key === 'F') e.preventDefault();
+    if (editing || e.altKey) return;
+    var mod = e.ctrlKey || e.metaKey;
+    var isKey = function (c) { return e.code === 'Key' + c || String(e.key).toUpperCase() === c; };
+    // Shift+F3, Ctrl+Shift+G(이전 찾기)도 검색창을 열므로 함께 막음
+    if (e.key === 'F3' || (mod && isKey('G')) || (mod && !e.shiftKey && isKey('F'))) e.preventDefault();
   }, true);
 
   /* ---------- 시작 ---------- */
